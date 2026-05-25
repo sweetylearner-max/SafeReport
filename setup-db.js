@@ -1,0 +1,1 @@
+const {Pool}=require('pg'),fs=require('fs');const pool=new Pool({connectionString:'postgresql://neondb_owner:npg_xOvonjEgM0t6@ep-small-unit-anslk7k7-pooler.c-6.us-east-1.aws.neon.tech/neondb?sslmode=require'});pool.query(fs.readFileSync('src/models/schema.sql','utf8')).then(()=>{console.log('Done!');process.exit(0)}).catch(e=>{console.error(e.message);process.exit(1)})
